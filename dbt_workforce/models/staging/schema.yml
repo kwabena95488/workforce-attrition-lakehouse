@@ -1,0 +1,165 @@
+version: 2
+
+models:
+  - name: stg_employees
+    description: >
+      Staged employee records from the silver employee_tenure table.
+      One row per employee with cleaned types and consistent column naming.
+    columns:
+      - name: employee_id
+        description: Unique identifier for each employee.
+        tests:
+          - unique
+          - not_null
+      - name: department_id
+        description: Foreign key to the departments table.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_departments')
+              field: department_id
+      - name: hire_date
+        description: Date the employee was hired.
+        tests:
+          - not_null
+      - name: current_salary
+        description: Current annual salary in USD.
+        tests:
+          - not_null
+      - name: job_level
+        description: >
+          Employee job level (e.g., IC1, IC2, Senior, Staff, Principal, Director, VP).
+        tests:
+          - not_null
+      - name: work_location
+        description: >
+          Primary work location (e.g., Remote, New York, Chicago, San Francisco).
+        tests:
+          - not_null
+      - name: manager_id
+        description: Employee ID of the direct manager. NULL for top-level executives.
+
+  - name: stg_reviews
+    description: >
+      Staged performance review summary from the silver performance_summary table.
+      One row per employee-period with aggregated ratings and trend data.
+    columns:
+      - name: employee_id
+        description: Employee who was reviewed.
+        tests:
+          - not_null
+      - name: review_period
+        description: Review period identifier (e.g., 2024-H1, 2023-H2).
+        tests:
+          - not_null
+      - name: performance_rating
+        description: Average performance rating for this employee-period.
+        tests:
+          - not_null
+      - name: goals_met_pct
+        description: Average fraction of goals met during the review period.
+        tests:
+          - not_null
+      - name: review_count
+        description: Number of reviews in this period.
+      - name: prev_period_rating
+        description: Rating from the previous review period (LAG).
+      - name: rating_delta
+        description: Change in rating from previous period.
+      - name: recency_rank
+        description: Rank by recency (1 = most recent period).
+      - name: dept_rating_rank
+        description: Rating rank within department for this period.
+
+  - name: stg_departments
+    description: >
+      Staged department dimension from the bronze departments table.
+      One row per department with organizational hierarchy and budget.
+    columns:
+      - name: department_id
+        description: Unique identifier for each department.
+        tests:
+          - unique
+          - not_null
+      - name: department_name
+        description: Human-readable department name.
+        tests:
+          - not_null
+      - name: cost_center
+        description: Cost center code for financial reporting.
+        tests:
+          - not_null
+      - name: division
+        description: Top-level organizational division.
+        tests:
+          - not_null
+      - name: annual_budget
+        description: Annual department budget in USD.
+        tests:
+          - not_null
+
+  - name: stg_compensation
+    description: >
+      Staged compensation change events from the silver compensation_history table.
+      One row per salary adjustment with enriched sequencing and change metrics.
+    columns:
+      - name: change_id
+        description: Unique identifier for each compensation change.
+        tests:
+          - unique
+          - not_null
+      - name: employee_id
+        description: Foreign key to the employee whose compensation changed.
+        tests:
+          - not_null
+      - name: effective_date
+        description: Date the compensation change took effect.
+        tests:
+          - not_null
+      - name: previous_salary
+        description: Salary before the change in USD.
+        tests:
+          - not_null
+      - name: new_salary
+        description: Salary after the change in USD.
+        tests:
+          - not_null
+      - name: change_reason
+        description: >
+          Reason for the compensation change (e.g., Annual Merit, Promotion,
+          Retention, Market Adjustment).
+        tests:
+          - not_null
+      - name: change_sequence
+        description: Sequential ordering of changes per employee.
+      - name: change_pct
+        description: Percentage change in salary.
+      - name: days_since_prev_change
+        description: Days elapsed since the previous compensation change.
+      - name: days_until_next_change
+        description: Days until the next compensation change.
+
+  - name: stg_terminations
+    description: >
+      Staged termination records derived from the silver employee_tenure table.
+      One row per terminated employee with exit details.
+    columns:
+      - name: employee_id
+        description: Foreign key to the terminated employee.
+        tests:
+          - unique
+          - not_null
+      - name: termination_date
+        description: Date the employee was terminated or resigned.
+        tests:
+          - not_null
+      - name: termination_reason
+        description: >
+          Reason for leaving (e.g., Better Opportunity, Retirement,
+          Performance, Relocation).
+        tests:
+          - not_null
+      - name: is_voluntary
+        description: Whether the termination was voluntary (true) or involuntary (false).
+        tests:
+          - not_null

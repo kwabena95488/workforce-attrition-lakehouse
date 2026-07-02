@@ -1,0 +1,98 @@
+version: 2
+
+sources:
+  - name: silver
+    description: >
+      Silver layer tables produced by the PySpark silver_enrichment.py job.
+      Contains enriched, joined, and window-function-augmented data.
+    tables:
+      - name: employee_tenure
+        description: >
+          Employee records enriched with tenure calculations, department info,
+          termination status, and within-department tenure ranking.
+        columns:
+          - name: employee_id
+          - name: dept
+          - name: dept_name
+          - name: division
+          - name: hire_date
+          - name: salary
+          - name: level
+          - name: location
+          - name: manager_id
+          - name: term_date
+          - name: term_reason
+          - name: term_voluntary
+          - name: tenure_days
+          - name: tenure_years
+          - name: employment_status
+          - name: tenure_rank_in_dept
+          - name: tenure_row_in_dept
+
+      - name: compensation_history
+        description: >
+          Compensation change events enriched with LAG/LEAD window functions,
+          change percentages, and days between changes.
+        columns:
+          - name: change_id
+          - name: employee_id
+          - name: effective_date
+          - name: old_salary
+          - name: new_salary
+          - name: reason
+          - name: level
+          - name: dept
+          - name: dept_name
+          - name: change_sequence
+          - name: prev_salary
+          - name: prev_change_date
+          - name: next_change_date
+          - name: next_salary
+          - name: change_pct
+          - name: days_since_prev_change
+          - name: days_until_next_change
+
+      - name: performance_summary
+        description: >
+          Aggregated performance review data per employee-period with
+          rating trends, LAG/LEAD ratings, and department ranking.
+        columns:
+          - name: employee_id
+          - name: dept
+          - name: level
+          - name: period
+          - name: avg_rating
+          - name: avg_goals_met
+          - name: review_count
+          - name: prev_period_rating
+          - name: next_period_rating
+          - name: rating_delta
+          - name: recency_rank
+          - name: dept_rating_rank
+
+      - name: attrition_risk
+        description: >
+          Active employees scored for attrition risk using multiple
+          CTE-derived signals (rating, goals, comp stagnation, promotion
+          stagnation, department turnover).
+
+      - name: compensation_bands
+        description: >
+          Compensation band analysis with compa-ratios, salary percentiles,
+          range penetration, and band positioning per employee.
+
+  - name: bronze
+    description: >
+      Bronze layer tables produced by the PySpark bronze_ingestion.py job.
+      Raw CSV data converted to typed, deduplicated Parquet.
+    tables:
+      - name: departments
+        description: >
+          Department dimension data with cost center and budget information.
+          Used directly since there is no standalone silver departments table.
+        columns:
+          - name: dept_id
+          - name: name
+          - name: cost_center
+          - name: division
+          - name: budget

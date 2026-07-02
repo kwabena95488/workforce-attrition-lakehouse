@@ -1,0 +1,35 @@
+%% Medallion lakehouse flow — render with:
+%%   mmdc -i docs/architecture.mmd -o docs/img/architecture.png -s 2
+flowchart TB
+    subgraph SRC["5 synthetic source datasets (Faker)"]
+        E[employees.csv]
+        D[departments.csv]
+        P[performance_reviews.csv]
+        C[compensation_changes.csv]
+        T[terminations.csv]
+    end
+    subgraph SPARK["Docker: Spark standalone cluster"]
+        M["spark-master :8090"]
+        W["spark-worker :8081"]
+        TH["spark-thrift :10000 JDBC/Hive"]
+        M <--> W
+    end
+    subgraph BRONZE["Bronze: PySpark DataFrame API"]
+        B["bronze_ingestion.py: schema enforce, dedup, typed Parquet"]
+    end
+    subgraph SILVER["Silver: SparkSQL"]
+        S["silver_enrichment.py: LAG, LEAD, ROW_NUMBER, RANK, CTEs"]
+    end
+    subgraph GOLD["Gold: dbt-spark star schema"]
+        STG["staging: 5 views"]
+        INT["intermediate: 3 views"]
+        FCT["fct_attrition_risk"]
+        DIM["dim_employee_profile"]
+        STG --> INT --> FCT
+        INT --> DIM
+    end
+    SRC --> B
+    B --> S
+    S -->|register_tables.sql| TH
+    TH --> STG
+    GOLD --> LAKE["data/lake/gold: Parquet tables"]

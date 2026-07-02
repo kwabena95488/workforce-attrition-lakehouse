@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: int_employee_tenure
+    description: >
+      Employee tenure calculations including days/years of service, promotion
+      velocity, and active/terminated status. One row per employee.
+    columns:
+      - name: employee_id
+        description: Unique employee identifier.
+        tests:
+          - unique
+          - not_null
+      - name: hire_date
+        description: Original hire date.
+        tests:
+          - not_null
+      - name: termination_date
+        description: Date of termination, NULL if still active.
+      - name: is_voluntary
+        description: Whether the termination was voluntary, NULL if still active.
+      - name: is_active
+        description: Whether the employee is currently active.
+        tests:
+          - not_null
+      - name: tenure_days
+        description: Total days of employment (to termination or current date).
+        tests:
+          - not_null
+      - name: tenure_years
+        description: Total years of employment as a decimal.
+        tests:
+          - not_null
+      - name: promotion_count
+        description: Number of promotions received.
+        tests:
+          - not_null
+      - name: first_promotion_date
+        description: Date of first promotion, NULL if never promoted.
+      - name: last_promotion_date
+        description: Date of most recent promotion, NULL if never promoted.
+      - name: years_per_promotion
+        description: >
+          Average years between promotions (tenure_years / promotion_count).
+          NULL if never promoted.
+
+  - name: int_performance_agg
+    description: >
+      Aggregated performance metrics per employee across all review periods.
+      Includes rating statistics, trend direction, and latest review details.
+    columns:
+      - name: employee_id
+        description: Unique employee identifier.
+        tests:
+          - unique
+          - not_null
+      - name: total_reviews
+        description: Total number of performance reviews received.
+        tests:
+          - not_null
+      - name: avg_rating
+        description: Average performance rating across all reviews.
+        tests:
+          - not_null
+      - name: min_rating
+        description: Lowest performance rating received.
+      - name: max_rating
+        description: Highest performance rating received.
+      - name: avg_goals_met
+        description: Average goals met percentage across all reviews.
+      - name: low_rating_count
+        description: Number of reviews with rating 2 or below.
+      - name: high_rating_count
+        description: Number of reviews with rating 4 or above.
+      - name: latest_rating
+        description: Most recent performance rating.
+      - name: latest_goals_met
+        description: Goals met percentage from the most recent review.
+      - name: latest_review_period
+        description: Period identifier for the most recent review.
+      - name: improving_periods
+        description: Number of periods where rating improved over the prior period.
+      - name: declining_periods
+        description: Number of periods where rating declined from the prior period.
+      - name: performance_trend
+        description: >
+          Overall trend direction: improving, declining, stable, or insufficient_data.
+        tests:
+          - accepted_values:
+              values: ['improving', 'declining', 'stable', 'insufficient_data']
+
+  - name: int_compensation_bands
+    description: >
+      Compensation analysis per employee with salary bands, department
+      percentiles, compa-ratios, and compensation change history.
+    columns:
+      - name: employee_id
+        description: Unique employee identifier.
+        tests:
+          - unique
+          - not_null
+      - name: department_id
+        description: Foreign key to department.
+        tests:
+          - not_null
+      - name: current_salary
+        description: Current annual salary.
+        tests:
+          - not_null
+      - name: job_level
+        description: Current job level.
+      - name: salary_band
+        description: >
+          Salary band classification (Entry, Mid, Senior, Staff, Principal, Executive).
+        tests:
+          - accepted_values:
+              values: ['Entry', 'Mid', 'Senior', 'Staff', 'Principal', 'Executive']
+      - name: dept_avg_salary
+        description: Average salary within the employee's department.
+      - name: dept_median_salary
+        description: Median salary within the employee's department.
+      - name: dept_p25_salary
+        description: 25th percentile salary within the department.
+      - name: dept_p75_salary
+        description: 75th percentile salary within the department.
+      - name: compa_ratio
+        description: >
+          Employee salary divided by department average. Values below 1.0
+          indicate below-average compensation.
+      - name: total_changes
+        description: Total number of compensation changes.
+      - name: promotion_changes
+        description: Number of promotion-related salary changes.
+      - name: merit_changes
+        description: Number of annual merit increases.
+      - name: retention_changes
+        description: Number of retention-related adjustments.
+      - name: earliest_salary
+        description: Earliest recorded salary from compensation history.
+      - name: peak_salary
+        description: Highest salary ever recorded.
+      - name: last_change_date
+        description: Date of the most recent compensation change.
+      - name: total_salary_growth_pct
+        description: >
+          Total salary growth as a percentage from earliest recorded to current.

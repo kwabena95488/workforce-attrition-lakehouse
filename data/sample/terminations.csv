@@ -1,0 +1,201 @@
+term_id,employee_id,term_date,reason,voluntary
+1,6929,2022-03-01,Retirement,True
+2,4346,2016-01-15,Better Opportunity,True
+3,5804,2023-11-07,Better Opportunity,True
+4,6996,2016-02-27,Performance,False
+5,5390,2021-09-26,Retirement,True
+6,4135,2017-02-25,Better Opportunity,True
+7,7129,2024-06-23,Resignation,True
+8,2431,2024-05-26,Resignation,True
+9,9153,2023-07-10,Retirement,True
+10,1385,2024-12-02,Personal,True
+11,4999,2024-04-22,Resignation,True
+12,1277,2020-10-06,Layoff,False
+13,1031,2024-10-11,Performance,False
+14,4450,2023-02-24,Layoff,False
+15,4107,2024-02-22,Relocation,True
+16,3222,2024-10-07,Retirement,True
+17,8608,2018-11-10,Resignation,True
+18,9033,2019-01-20,Layoff,False
+19,3321,2023-07-23,Better Opportunity,True
+20,5643,2024-02-04,Performance,False
+21,3370,2018-10-03,Resignation,True
+22,5461,2021-10-08,Performance,False
+23,144,2018-02-16,Better Opportunity,True
+24,3251,2021-04-27,Resignation,True
+25,8922,2022-12-20,Performance,False
+26,4796,2023-10-28,Resignation,True
+27,6103,2017-06-21,Performance,False
+28,9851,2020-08-15,Better Opportunity,True
+29,7294,2023-09-20,Resignation,True
+30,9741,2021-10-06,Better Opportunity,True
+31,4196,2011-09-26,Retirement,True
+32,5834,2019-03-04,Personal,True
+33,3306,2018-01-20,Personal,True
+34,6980,2015-06-02,Performance,False
+35,6589,2020-09-30,Performance,False
+36,7785,2015-03-28,Better Opportunity,True
+37,9416,2022-08-09,Layoff,False
+38,56,2022-08-23,Relocation,True
+39,2224,2024-02-23,Performance,False
+40,8893,2019-04-12,Resignation,True
+41,6571,2023-10-20,Resignation,True
+42,17,2024-12-04,Personal,True
+43,2442,2016-06-19,Retirement,True
+44,2312,2017-01-27,Layoff,False
+45,5433,2024-01-23,Resignation,True
+46,1344,2023-10-19,Resignation,True
+47,8445,2024-12-05,Layoff,False
+48,7218,2024-12-26,Resignation,True
+49,6944,2013-07-17,Performance,False
+50,4359,2023-11-03,Better Opportunity,True
+51,1403,2016-07-04,Layoff,False
+52,3926,2019-01-26,Layoff,False
+53,1249,2021-03-23,Performance,False
+54,5746,2019-10-19,Resignation,True
+55,4021,2023-06-12,Resignation,True
+56,5681,2022-12-16,Resignation,True
+57,4211,2022-07-12,Relocation,True
+58,8398,2023-05-19,Performance,False
+59,7091,2024-08-25,Better Opportunity,True
+60,5316,2023-09-09,Relocation,True
+61,2571,2022-10-16,Relocation,True
+62,3003,2018-02-18,Performance,False
+63,8570,2022-11-27,Relocation,True
+64,9561,2021-06-12,Resignation,True
+65,5034,2023-02-25,Layoff,False
+66,5406,2022-09-28,Resignation,True
+67,5213,2022-03-20,Layoff,False
+68,9928,2020-12-19,Performance,False
+69,2321,2024-11-03,Resignation,True
+70,3554,2021-09-05,Better Opportunity,True
+71,7915,2018-04-20,Personal,True
+72,7521,2023-12-21,Performance,False
+73,9852,2024-10-29,Relocation,True
+74,4716,2021-06-26,Performance,False
+75,4689,2024-04-06,Performance,False
+76,1332,2024-12-25,Relocation,True
+77,5419,2023-09-27,Better Opportunity,True
+78,3605,2014-05-11,Personal,True
+79,5341,2019-07-30,Resignation,True
+80,4267,2024-02-13,Resignation,True
+81,3297,2022-05-17,Better Opportunity,True
+82,5418,2017-08-02,Resignation,True
+83,5917,2018-12-04,Better Opportunity,True
+84,160,2021-07-07,Better Opportunity,True
+85,8146,2024-08-13,Personal,True
+86,7359,2014-02-25,Personal,True
+87,278,2024-11-24,Performance,False
+88,2916,2022-08-07,Relocation,True
+89,1457,2019-08-24,Better Opportunity,True
+90,458,2021-11-05,Better Opportunity,True
+91,470,2023-03-05,Resignation,True
+92,520,2022-11-20,Relocation,True
+93,9834,2023-01-02,Layoff,False
+94,2888,2018-11-07,Better Opportunity,True
+95,3090,2015-11-23,Better Opportunity,True
+96,9757,2020-09-09,Retirement,True
+97,3676,2018-06-07,Resignation,True
+98,8408,2020-04-21,Better Opportunity,True
+99,3628,2023-01-19,Personal,True
+100,333,2023-09-25,Performance,False
+101,629,2019-04-27,Better Opportunity,True
+102,7273,2022-03-16,Performance,False
+103,7113,2024-06-13,Better Opportunity,True
+104,9468,2019-05-31,Personal,True
+105,755,2023-04-22,Personal,True
+106,5882,2024-12-31,Relocation,True
+107,9256,2021-09-06,Performance,False
+108,3491,2020-09-21,Relocation,True
+109,5964,2023-09-04,Better Opportunity,True
+110,3182,2015-10-18,Resignation,True
+111,2564,2020-12-06,Performance,False
+112,5929,2024-08-25,Relocation,True
+113,6013,2021-11-09,Better Opportunity,True
+114,4428,2024-10-23,Performance,False
+115,4937,2019-12-12,Resignation,True
+116,6019,2016-07-10,Relocation,True
+117,6353,2021-08-10,Personal,True
+118,2641,2012-11-08,Better Opportunity,True
+119,4448,2023-07-03,Layoff,False
+120,6816,2019-01-03,Relocation,True
+121,6348,2024-09-28,Performance,False
+122,9847,2024-03-06,Relocation,True
+123,2469,2016-04-14,Resignation,True
+124,9184,2019-08-05,Resignation,True
+125,4045,2022-08-23,Layoff,False
+126,1797,2018-01-07,Better Opportunity,True
+127,847,2023-02-10,Resignation,True
+128,162,2023-07-25,Personal,True
+129,4118,2023-09-20,Resignation,True
+130,687,2024-08-23,Layoff,False
+131,7387,2013-11-03,Resignation,True
+132,1434,2014-04-12,Layoff,False
+133,8484,2018-08-13,Retirement,True
+134,6740,2020-01-02,Relocation,True
+135,1042,2022-09-01,Performance,False
+136,3210,2024-04-03,Personal,True
+137,5945,2019-03-24,Better Opportunity,True
+138,280,2022-01-06,Relocation,True
+139,8429,2018-03-07,Retirement,True
+140,5144,2018-05-06,Relocation,True
+141,6644,2019-01-25,Retirement,True
+142,648,2022-10-30,Layoff,False
+143,2062,2017-12-26,Layoff,False
+144,2172,2023-01-17,Retirement,True
+145,9286,2020-12-22,Resignation,True
+146,567,2022-12-12,Resignation,True
+147,4492,2016-01-20,Personal,True
+148,504,2023-09-05,Layoff,False
+149,1430,2015-12-04,Personal,True
+150,3594,2024-01-21,Retirement,True
+151,571,2019-11-28,Personal,True
+152,2511,2023-11-18,Resignation,True
+153,1596,2019-05-20,Resignation,True
+154,4651,2016-09-29,Resignation,True
+155,1841,2016-08-26,Personal,True
+156,563,2023-03-15,Layoff,False
+157,8438,2023-11-28,Resignation,True
+158,5447,2019-12-10,Better Opportunity,True
+159,8495,2015-10-07,Layoff,False
+160,4298,2018-10-27,Better Opportunity,True
+161,2358,2024-11-23,Layoff,False
+162,1275,2020-10-11,Performance,False
+163,5628,2019-03-24,Personal,True
+164,9059,2022-11-10,Better Opportunity,True
+165,3393,2017-12-28,Better Opportunity,True
+166,4984,2023-04-05,Performance,False
+167,1503,2024-06-11,Better Opportunity,True
+168,4175,2022-07-19,Resignation,True
+169,2155,2022-06-17,Relocation,True
+170,9734,2024-10-01,Resignation,True
+171,4763,2021-07-07,Resignation,True
+172,4930,2021-05-21,Retirement,True
+173,7737,2019-05-21,Retirement,True
+174,9840,2018-05-15,Resignation,True
+175,2216,2023-02-07,Resignation,True
+176,6358,2015-06-12,Personal,True
+177,5993,2021-11-11,Retirement,True
+178,7290,2022-09-25,Performance,False
+179,9230,2024-01-31,Resignation,True
+180,9841,2019-05-26,Personal,True
+181,6440,2022-12-02,Better Opportunity,True
+182,4895,2022-12-24,Better Opportunity,True
+183,2481,2022-05-30,Resignation,True
+184,1995,2024-06-15,Better Opportunity,True
+185,5656,2020-12-13,Performance,False
+186,684,2022-09-27,Resignation,True
+187,4960,2020-11-17,Layoff,False
+188,9667,2020-03-12,Layoff,False
+189,834,2018-01-17,Resignation,True
+190,3344,2015-01-27,Layoff,False
+191,5211,2022-06-24,Performance,False
+192,9482,2024-11-16,Layoff,False
+193,3036,2021-05-12,Resignation,True
+194,1725,2022-01-05,Relocation,True
+195,5106,2018-09-13,Retirement,True
+196,2519,2023-05-23,Resignation,True
+197,3953,2023-10-19,Retirement,True
+198,1230,2023-05-18,Layoff,False
+199,658,2022-06-09,Layoff,False
+200,6180,2016-01-18,Performance,False

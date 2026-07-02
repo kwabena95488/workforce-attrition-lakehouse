@@ -1,0 +1,107 @@
+services:
+  spark-master:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    container_name: spark-master
+    environment:
+      - SPARK_MASTER_HOST=spark-master
+      - SPARK_MASTER_PORT=7077
+      - SPARK_MASTER_WEBUI_PORT=8080
+      - SPARK_NO_DAEMONIZE=true
+    command: /opt/spark/sbin/start-master.sh
+    ports:
+      - "8090:8080"   # Spark Master Web UI (remapped to 8090)
+      - "7077:7077"   # Spark Master port
+    volumes:
+      - ./data:/app/data
+      - ./spark_jobs:/app/spark_jobs
+      - ./tests:/app/tests
+      - spark-metastore-batch:/app/metastore
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - spark-net
+
+  spark-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    container_name: spark-worker
+    environment:
+      - SPARK_WORKER_MEMORY=2g
+      - SPARK_WORKER_CORES=2
+      - SPARK_WORKER_WEBUI_PORT=8081
+      - SPARK_NO_DAEMONIZE=true
+    command: /opt/spark/sbin/start-worker.sh spark://spark-master:7077
+    ports:
+      - "8081:8081"   # Spark Worker Web UI
+    volumes:
+      - ./data:/app/data
+      - ./spark_jobs:/app/spark_jobs
+      - spark-metastore-batch:/app/metastore
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8081 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - spark-net
+
+  spark-thrift:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    container_name: spark-thrift
+    command: >
+      /opt/spark/sbin/start-thriftserver.sh
+        --master spark://spark-master:7077
+        --hiveconf hive.server2.thrift.port=10000
+        --hiveconf hive.server2.thrift.bind.host=0.0.0.0
+        --conf spark.sql.warehouse.dir=/app/data/lake/gold
+        --conf spark.sql.catalogImplementation=hive
+        --conf javax.jdo.option.ConnectionURL=jdbc:derby:/app/metastore/metastore_db;create=true
+        --conf javax.jdo.option.ConnectionDriverName=org.apache.derby.jdbc.EmbeddedDriver
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+    ports:
+      - "10000:10000"  # Thrift JDBC endpoint
+      - "4040:4040"    # Spark Application UI
+    volumes:
+      - ./data:/app/data
+      - ./spark_jobs:/app/spark_jobs
+      - ./scripts:/app/scripts
+      - spark-metastore-thrift:/app/metastore
+    depends_on:
+      spark-master:
+        condition: service_healthy
+      spark-worker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 10000 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 60s
+    networks:
+      - spark-net
+
+volumes:
+  # Batch jobs (bronze/silver via spark-submit on the master) and the always-on
+  # Thrift Server each get their own embedded-Derby metastore. Embedded Derby
+  # allows only one JVM per database, so a shared volume would deadlock; the two
+  # sides are bridged by scripts/register_tables.sql (external tables on Thrift).
+  spark-metastore-batch:
+  spark-metastore-thrift:
+
+networks:
+  spark-net:
+    driver: bridge

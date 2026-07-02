@@ -1,0 +1,165 @@
+version: 2
+
+models:
+  - name: fct_attrition_risk
+    description: >
+      Fact table scoring active employees for attrition risk. Combines tenure,
+      performance, compensation, and promotion velocity signals into a weighted
+      risk score (0-100) with categorical risk levels. Only includes currently
+      active employees.
+    columns:
+      - name: employee_id
+        description: Unique employee identifier.
+        tests:
+          - unique
+          - not_null
+      - name: is_active
+        description: Always TRUE in this table (filtered to active employees only).
+        tests:
+          - not_null
+      - name: tenure_years
+        description: Years of employment.
+      - name: promotion_count
+        description: Total promotions received.
+      - name: years_per_promotion
+        description: Average years between promotions.
+      - name: tenure_risk_signal
+        description: Tenure-based risk signal (0-1).
+        tests:
+          - not_null
+      - name: performance_risk_signal
+        description: Performance-based risk signal (0-1).
+        tests:
+          - not_null
+      - name: compensation_risk_signal
+        description: Compensation-based risk signal (0-1).
+        tests:
+          - not_null
+      - name: promotion_risk_signal
+        description: Promotion velocity risk signal (0-1).
+        tests:
+          - not_null
+      - name: avg_rating
+        description: Average performance rating across all reviews.
+      - name: latest_rating
+        description: Most recent performance rating.
+      - name: performance_trend
+        description: Performance trend direction.
+      - name: compa_ratio
+        description: Salary relative to department average.
+      - name: salary_band
+        description: Salary band classification.
+      - name: current_salary
+        description: Current annual salary.
+      - name: attrition_risk_score
+        description: >
+          Weighted composite risk score from 0 (lowest risk) to 100 (highest risk).
+          Weights: tenure 20%, performance 25%, compensation 30%, promotion 25%.
+        tests:
+          - not_null
+      - name: risk_category
+        description: >
+          Categorical risk level derived from the attrition risk score.
+          Critical (>=70), High (>=50), Medium (>=30), Low (<30).
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Critical', 'High', 'Medium', 'Low']
+
+  - name: dim_employee_profile
+    description: >
+      Comprehensive employee dimension table joining all employee attributes
+      across tenure, performance, compensation, department, and termination
+      data. One row per employee (active and terminated).
+    columns:
+      - name: employee_id
+        description: Unique employee identifier.
+        tests:
+          - unique
+          - not_null
+      - name: hire_date
+        description: Original hire date.
+        tests:
+          - not_null
+      - name: current_salary
+        description: Current (or final) annual salary.
+        tests:
+          - not_null
+      - name: job_level
+        description: Current job level.
+        tests:
+          - not_null
+      - name: work_location
+        description: Primary work location.
+        tests:
+          - not_null
+      - name: manager_id
+        description: Employee ID of direct manager.
+      - name: department_id
+        description: Foreign key to department.
+        tests:
+          - not_null
+      - name: department_name
+        description: Department name.
+      - name: division
+        description: Organizational division.
+      - name: cost_center
+        description: Financial cost center.
+      - name: department_budget
+        description: Department annual budget.
+      - name: is_active
+        description: Whether the employee is currently active.
+        tests:
+          - not_null
+      - name: tenure_days
+        description: Days of employment.
+      - name: tenure_years
+        description: Years of employment as decimal.
+      - name: promotion_count
+        description: Total promotions received.
+      - name: years_per_promotion
+        description: Average years between promotions.
+      - name: first_promotion_date
+        description: Date of first promotion.
+      - name: last_promotion_date
+        description: Date of most recent promotion.
+      - name: total_reviews
+        description: Total performance reviews received.
+      - name: avg_rating
+        description: Average performance rating.
+      - name: latest_rating
+        description: Most recent performance rating.
+      - name: latest_goals_met
+        description: Goals met percentage from latest review.
+      - name: latest_review_period
+        description: Period of the latest review.
+      - name: performance_trend
+        description: Performance trend direction.
+      - name: low_rating_count
+        description: Number of reviews rated 2 or below.
+      - name: high_rating_count
+        description: Number of reviews rated 4 or above.
+      - name: salary_band
+        description: Salary band classification.
+      - name: compa_ratio
+        description: Salary relative to department average.
+      - name: dept_avg_salary
+        description: Department average salary.
+      - name: dept_median_salary
+        description: Department median salary.
+      - name: total_comp_changes
+        description: Total compensation changes.
+      - name: comp_promotion_changes
+        description: Promotion-related compensation changes.
+      - name: earliest_salary
+        description: Earliest recorded salary.
+      - name: peak_salary
+        description: Highest salary ever recorded.
+      - name: total_salary_growth_pct
+        description: Total salary growth percentage.
+      - name: termination_date
+        description: Date of termination, NULL if active.
+      - name: termination_reason
+        description: Reason for leaving, NULL if active.
+      - name: is_voluntary
+        description: Whether termination was voluntary, NULL if active.

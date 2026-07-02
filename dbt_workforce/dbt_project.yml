@@ -1,0 +1,27 @@
+name: 'workforce_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'workforce_analytics'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  workforce_analytics:
+    staging:
+      +materialized: view
+      +schema: silver
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+      +schema: gold
